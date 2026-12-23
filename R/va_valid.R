@@ -446,15 +446,3 @@ if (method=="ttest") {
 if (method=="qtest")
   return(qtest(x,size,prob))
 }
-
-out.test<-function(x, size, prob, method="ttest") {
-
-if (method=="ttest") {
-  x0<-abs(x-mean(x))/(var(x)^0.5)
-  prob0<-1-pt(x0, size-1)
-  ind<-(1:length(x0))[prob0<(1-prob)/2]
-  return(list(outliers=any(prob0<(1-prob)/2), ind=ind))
-}
-if (method=="qtest")
-  return(qtest(x,size,prob))
-}
